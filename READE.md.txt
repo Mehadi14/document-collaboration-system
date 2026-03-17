@@ -1,0 +1,72 @@
+# Document Collaboration System
+
+## Architecture
+
+Microservices-based architecture:
+
+- Auth Service (JWT Authentication)
+- User Service (Redis Caching)
+- Document Service (Versioning & Ownership)
+- Task Service (Task Management)
+- Notification Service (Kafka Event Consumer)
+- API Gateway (Central Routing)
+
+---
+
+## Technologies Used
+
+- Spring Boot 3
+- Spring Security
+- MongoDB
+- Redis
+- Apache Kafka
+- Docker
+- Spring Cloud Gateway
+
+---
+
+## How to Run
+
+### 1. Build All Services
+
+mvn clean package
+
+### 2. Start All Services
+
+docker-compose up --build
+
+---
+
+## API Access
+
+Auth:
+http://localhost:8080/auth
+
+User:
+http://localhost:8080/users
+
+Documents:
+http://localhost:8080/documents
+
+Tasks:
+http://localhost:8080/tasks
+
+---
+
+## Event Flow
+
+Task Service → Kafka → Notification Service
+
+---
+
+## Security
+
+JWT-based authentication.
+Role-based authorization.
+Owner-based access validation.
+
+---
+
+## Author
+
+Mehadi Athani
